@@ -188,7 +188,7 @@ export const Groups = () => {
       isActive: item.isActive ? "Active" : "Blocked",
       name: item.name || "",
       teacherName: item?.teacher?.name || "No teacher",
-      teacherAvatarUrl: item?.teacher?.avatarUrl || "",
+      teacherAvatarUrl: item?.teacher?.avatarUrl ? `http://localhost:3000${item.teacher.avatarUrl}` : "",
       teacherId: item?.teacher?.id || "",
       startTime: item?.startTime || "N/A",
       endTime: item?.endTime || "N/A",

@@ -15,7 +15,6 @@ request.interceptors.request.use((config) => {
   return config;
 });
 
-// Response interseptor
 request.interceptors.response.use(
   (response) => {
     return response;

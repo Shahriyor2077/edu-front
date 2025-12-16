@@ -6,7 +6,7 @@ export const useGroupDetail = (id: string) => {
     return useQuery({
         queryKey: ["group", id],
         queryFn: () =>
-            request.get<GroupDetailT>(`/group/for-admin${id}`).then((res) => res.data),
+            request.get<GroupDetailT>(`/group/for-admin/${id}`).then((res) => res.data),
         enabled: !!id,
     });
 };

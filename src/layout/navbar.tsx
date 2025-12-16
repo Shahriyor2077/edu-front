@@ -1,4 +1,4 @@
-import {
+import { 
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -14,17 +14,20 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-// Menu items.
-import logo from "@/assets/logo.svg";
+import najot from "@/assets/najot.svg";
 import { Link } from "react-router-dom";
 import { ActiveLink } from "@/components/active-link";
 
 export function AppSidebar({ role }: { role: "admin" | "teacher" }) {
   return (
     <Sidebar>
-      <SidebarHeader className="p-3">
-        <Link to={`/app/${role}`}>
-          <img src={logo} alt="img" />
+      <SidebarHeader className="flex items-center justify-center">
+        <Link to={`/app/${role}`} className="flex items-center">
+          <img
+            className="w-auto h-12 max-w-full object-contain"
+            src={najot}
+            alt="Najot Ta'lim"
+          />
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -47,3 +50,4 @@ export function AppSidebar({ role }: { role: "admin" | "teacher" }) {
     </Sidebar>
   );
 }
+

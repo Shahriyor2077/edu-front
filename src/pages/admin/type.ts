@@ -34,11 +34,7 @@ export interface TeacherList {
   name: string;
   password: string;
   role: string;
-  specifications: {
-    category: string;
-    id: string;
-    name: string;
-  }[];
+  specification: string;
   updatedAt: string;
   username: string;
 }
@@ -46,7 +42,7 @@ export interface TeacherList {
 export interface TeacherField {
   username: string;
   password?: string;
-  specification: string[];
+  specification: string;
   name: string;
 }
 
@@ -76,11 +72,7 @@ export interface TeacherDetailT {
     name: string;
     password: string;
     role: string;
-    specifications: {
-      category: string;
-      id: string;
-      name: string;
-    }[];
+    specification: string;
     updatedAt: string;
     username: string;
   };
@@ -110,10 +102,7 @@ export interface GroupDetailT {
       username: string;
       avatarUrl: string;
       role: string;
-      specifications: {
-        id: string;
-        name: string;
-      }[];
+      specification: string;
     };
     students: {
       id: string;

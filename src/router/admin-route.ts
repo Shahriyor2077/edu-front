@@ -15,7 +15,6 @@ export default [
     path: "teacher/:id",
     page: TeacherDetail,
   },
-  // groups
   {
     path: "groups",
     page: Groups,

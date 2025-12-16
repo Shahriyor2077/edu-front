@@ -143,8 +143,8 @@ export const GroupForm = ({ closeModal, defaultValueData, groupId }: FormProps) 
                       </SelectTrigger>
                       <SelectContent>
                         {data?.data?.map((item) => (
-                          <SelectItem value={item.id}>
-                            {item?.name} {item.specifications[0]?.name}
+                          <SelectItem key={item.id} value={item.id}>
+                            {item?.name} ({item.specification || ""})
                           </SelectItem>
                         ))}
                       </SelectContent>

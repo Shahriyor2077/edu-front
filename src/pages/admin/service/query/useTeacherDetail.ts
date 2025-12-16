@@ -7,7 +7,7 @@ export const useTeacherDetail = (id: string) => {
     queryKey: ["teacher", id],
     queryFn: () =>
       request
-        .get<TeacherDetailT>(`/teacher/for-admin/${id}`)
+        .get<TeacherDetailT>(`/teacher/teacher/${id}`)
         .then((res) => res.data),
   });
 };

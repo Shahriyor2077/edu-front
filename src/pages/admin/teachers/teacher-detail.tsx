@@ -60,7 +60,7 @@ export const TeacherDetail = () => {
                 ) : (
                   <img
                     className="w-full h-full object-cover"
-                    src={data.data.avatarUrl}
+                    src={`http://localhost:3000${data.data.avatarUrl}`}
                     alt="url"
                   />
                 )}

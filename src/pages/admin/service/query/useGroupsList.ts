@@ -23,7 +23,7 @@ interface GroupList {
     username: string;
     role: string;
     avatarUrl: string;
-    specifications: [];
+    specification: string;
   };
 }
 

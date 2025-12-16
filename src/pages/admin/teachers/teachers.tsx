@@ -1,7 +1,5 @@
 import React from "react";
-import {
-  useTeachersListPagination,
-} from "../service/query/useTeachersList";
+import { useTeachersListPagination } from "../service/query/useTeachersList";
 import type { ColumnDef } from "@tanstack/react-table";
 import { TeacherTable } from "../components/table";
 import { Spinner } from "@/components/ui/spinner";
@@ -64,7 +62,7 @@ export const Teachers = () => {
       count: index + 1,
       isActive: item.isActive ? "Active" : "Blocked",
       name: item.name,
-      specification: item.specifications.map((item) => item.name).join(", "),
+      specification: item.specification || "",
       username: item.username,
     }));
   }, [data]);
@@ -99,7 +97,6 @@ export const Teachers = () => {
       header: "Actions",
       cell: ({ row }) => {
         const teacher = row.original;
-        //
 
         const editTeacher = () => {
           if (teacher.id) {
@@ -108,7 +105,8 @@ export const Teachers = () => {
           }
         };
 
-        const { mutate: deleteTeacher, isPending: isDeleting } = useDeleteTeacher(teacher.id || "");
+        const { mutate: deleteTeacher, isPending: isDeleting } =
+          useDeleteTeacher(teacher.id || "");
 
         const handleDelete = () => {
           if (teacher.id) {
@@ -120,9 +118,12 @@ export const Teachers = () => {
                 client.invalidateQueries({ queryKey: ["teacher_list"] });
               },
               onError: (error: any) => {
-                toast.error(error?.response?.data?.message || "Failed to delete teacher", {
-                  position: "bottom-right",
-                });
+                toast.error(
+                  error?.response?.data?.message || "Failed to delete teacher",
+                  {
+                    position: "bottom-right",
+                  }
+                );
               },
             });
           }
@@ -132,7 +133,11 @@ export const Teachers = () => {
           <>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-8 w-8 p-0" disabled={isDeleting}>
+                <Button
+                  variant="ghost"
+                  className="h-8 w-8 p-0"
+                  disabled={isDeleting}
+                >
                   <span className="sr-only">Open menu</span>
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>

@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { GroupForm } from "../components/group-form";
+import { AddStudentForm } from "../components/add-student-form";
 import { useToggle } from "@/hooks/useToggle";
 
 export const GroupDetail = () => {
@@ -18,6 +19,7 @@ export const GroupDetail = () => {
   const { data, isLoading } = useGroupDetail(id as string);
   const navigate = useNavigate();
   const { close, isOpen, open } = useToggle();
+  const { close: closeStudent, isOpen: isStudentOpen, open: openStudent } = useToggle();
 
   if (isLoading) {
     return (
@@ -54,6 +56,18 @@ export const GroupDetail = () => {
             defaultValueData={data}
             groupId={id}
           />
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isStudentOpen} onOpenChange={closeStudent}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Student</DialogTitle>
+            <DialogDescription>
+              Guruhga yangi o'quvchi qo'shish
+            </DialogDescription>
+          </DialogHeader>
+          <AddStudentForm groupId={id as string} closeModal={closeStudent} />
         </DialogContent>
       </Dialog>
 
@@ -106,7 +120,7 @@ export const GroupDetail = () => {
             <div className="flex items-center gap-4">
               {group.teacher.avatarUrl ? (
                 <img
-                  src={group.teacher.avatarUrl}
+                  src={`http://localhost:3000${group.teacher.avatarUrl}`}
                   alt={group.teacher.name}
                   className="w-16 h-16 rounded-full object-cover"
                 />
@@ -121,14 +135,11 @@ export const GroupDetail = () => {
                 <h3 className="text-lg font-semibold">{group.teacher.name}</h3>
                 <p className="text-sm text-muted-foreground">@{group.teacher.username}</p>
                 <div className="flex gap-2 mt-1">
-                  {group.teacher.specifications.map((spec) => (
-                    <span
-                      key={spec.id}
-                      className="text-xs bg-primary/10 text-primary px-2 py-1 rounded"
-                    >
-                      {spec.name}
+                  {group.teacher.specification && (
+                    <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">
+                      {group.teacher.specification}
                     </span>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
@@ -142,7 +153,7 @@ export const GroupDetail = () => {
               <Users className="h-5 w-5" />
               Students ({group.students.length})
             </h2>
-            <Button size="sm">Add Student</Button>
+            <Button size="sm" onClick={openStudent}>Add Student</Button>
           </div>
           {group.students.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">

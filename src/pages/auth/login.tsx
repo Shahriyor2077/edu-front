@@ -73,9 +73,9 @@ export const Login = () => {
   };
 
   return (
-    <div className="fixed bg-blue-400 inset-0 flex items-center justify-center">
+    <div className="fixed bg-gradient-to-br from-[#00f5d4] via-[#4361ee] to-[#7209b7] inset-0 flex items-center justify-center">
       <Button className="absolute right-5 top-5 cursor-pointer">Sign up</Button>
-      <div className="w-[500px] bg-white shadow rounded-lg p-6">
+      <div className="w-[500px] bg-[#0f172a]/30 text-white shadow rounded-lg p-6">
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}

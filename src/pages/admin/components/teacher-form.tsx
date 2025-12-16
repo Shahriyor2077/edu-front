@@ -63,7 +63,7 @@ export const TeacherForm = ({
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: defaultValueData?.data?.username || "",
-      specification: defaultValueData?.data?.specifications[0]?.id || "",
+      specification: defaultValueData?.data?.specification || "",
       name: defaultValueData?.data?.name || "",
       password: "",
     },
@@ -74,7 +74,7 @@ export const TeacherForm = ({
       const updateData: any = {
         name: data.name,
         username: data.username,
-        specification: [data.specification],
+        specification: data.specification,
       };
 
       if (data.password && data.password.trim() !== "") {
@@ -99,7 +99,7 @@ export const TeacherForm = ({
       });
     }
     mutate(
-      { ...data, specification: [data.specification] },
+      { ...data, specification: data.specification },
       {
         onSuccess: (res) => {
           console.log(res);
@@ -115,7 +115,7 @@ export const TeacherForm = ({
           }
         },
         onError: (error) => {
-          //@ts-ignore
+          // @ts-ignore
           form.setError("username", { message: error.response.data.message });
         },
       }
